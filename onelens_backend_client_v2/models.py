@@ -23631,6 +23631,8 @@ class InstanceFlag(str, Enum):
     no_metrics = "no-metrics"
     resized = "resized"
     hot = "hot"
+    new = "new"
+    not_steady = "not-steady"
 
 
 class PoolMonth(BaseModel):
@@ -23774,6 +23776,129 @@ class SizingUnit(str, Enum):
     count = "count"
 
 
+class DrawerAlign(str, Enum):
+    left = "left"
+    right = "right"
+
+
+class DrawerBannerTone(str, Enum):
+    info = "info"
+    warn = "warn"
+
+
+class DrawerChipTone(str, Enum):
+    teal = "teal"
+    gray = "gray"
+    green = "green"
+    yellow = "yellow"
+    red = "red"
+
+
+class DrawerTone(str, Enum):
+    pass_ = "pass"
+    info = "info"
+    warn = "warn"
+    fail = "fail"
+
+
+class DrawerColumn(BaseModel):
+    label: str = Field(..., title="Label")
+    align: Optional[DrawerAlign] = "left"
+
+
+class DrawerLabelValue(BaseModel):
+    label: str = Field(..., title="Label")
+    value: str = Field(..., title="Value")
+
+
+class DrawerBanner(BaseModel):
+    tone: DrawerBannerTone
+    title: str = Field(..., title="Title")
+    text: str = Field(..., title="Text")
+
+
+class DrawerCell(BaseModel):
+    text: str = Field(..., title="Text")
+    sub: Optional[str] = Field(None, title="Sub")
+    tone: Optional[DrawerTone] = None
+
+
+class DrawerChip(BaseModel):
+    text: str = Field(..., title="Text")
+    tone: DrawerChipTone
+
+
+class DrawerTable(BaseModel):
+    title: Optional[str] = Field(None, title="Title")
+    columns: Optional[List[DrawerColumn]] = Field(None, title="Columns")
+    rows: Optional[List[List[DrawerCell]]] = Field(None, title="Rows")
+    total: Optional[List[DrawerCell]] = Field(None, title="Total")
+    note: Optional[str] = Field(None, title="Note")
+
+
+class DrawerTooltip(BaseModel):
+    heading: str = Field(..., title="Heading")
+    table: Optional[DrawerTable] = None
+    rows: Optional[List[DrawerLabelValue]] = Field(None, title="Rows")
+    more: Optional[str] = Field(None, title="More")
+    footnote: Optional[str] = Field(None, title="Footnote")
+
+
+class DrawerCheck(BaseModel):
+    label: str = Field(..., title="Label")
+    text: str = Field(..., title="Text")
+    tone: DrawerTone
+    tooltip: Optional[DrawerTooltip] = None
+
+
+class DrawerGroup(BaseModel):
+    heading: str = Field(..., title="Heading")
+    checks: Optional[List[DrawerCheck]] = Field(None, title="Checks")
+
+
+class DrawerLine(BaseModel):
+    action: str = Field(..., title="Action")
+    facts: Optional[str] = Field(None, title="Facts")
+    tooltip: Optional[DrawerTooltip] = None
+    chips: Optional[List[DrawerChip]] = Field(None, title="Chips")
+    note: Optional[str] = Field(None, title="Note")
+
+
+class DrawerResourceRow(BaseModel):
+    name: str = Field(..., title="Name")
+    sub: Optional[str] = Field(None, title="Sub")
+    account_id: Optional[str] = Field(None, title="Account Id")
+    account_name: Optional[str] = Field(None, title="Account Name")
+    env: Optional[str] = Field(None, title="Env")
+    hours_30d: Optional[float] = Field(None, title="Hours 30D")
+    on_demand_30d: Optional[float] = Field(None, title="On Demand 30D")
+    cpu_p95_14d: Optional[float] = Field(None, title="Cpu P95 14D")
+    memory_14d: Optional[str] = Field(None, title="Memory 14D")
+    peak_conns_14d: Optional[float] = Field(None, title="Peak Conns 14D")
+    extra: Optional[Dict[str, str]] = Field(None, title="Extra")
+    status: str = Field(..., title="Status")
+    status_tone: DrawerTone
+    status_tooltip: Optional[DrawerTooltip] = None
+
+
+class DrawerResourceSection(BaseModel):
+    key: str = Field(..., title="Key")
+    title: str = Field(..., title="Title")
+    banner: Optional[DrawerBanner] = None
+    rows: Optional[List[DrawerResourceRow]] = Field(None, title="Rows")
+    table: Optional[DrawerTable] = None
+    more: Optional[str] = Field(None, title="More")
+
+
+class PurchaseDrawer(BaseModel):
+    coh: DrawerLine
+    found_total: Optional[str] = Field(None, title="Found Total")
+    groups: Optional[List[DrawerGroup]] = Field(None, title="Groups")
+    recommends: DrawerLine
+    breakdown: Optional[DrawerTable] = None
+    resources: Optional[List[DrawerResourceSection]] = Field(None, title="Resources")
+
+
 class PurchaseRecommendation(BaseModel):
     payer_account_id: str = Field(..., title="Payer Account Id")
     workload_key: str = Field(..., title="Workload Key")
@@ -23813,6 +23938,7 @@ class PurchaseRecommendation(BaseModel):
     explanation: RecommendationExplanation
     coh_refreshed_at: Optional[datetime] = Field(None, title="Coh Refreshed At")
     covered_by: Optional[str] = Field(None, title="Covered By")
+    additional_information: Optional[PurchaseDrawer] = None
 
 
 class RenewalOption(BaseModel):
