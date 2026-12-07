@@ -23792,6 +23792,24 @@ class DrawerChipTone(str, Enum):
     green = "green"
     yellow = "yellow"
     red = "red"
+    blue = "blue"
+
+
+class DrawerStatIcon(str, Enum):
+    gauge = "gauge"
+    dollar = "dollar"
+    layers = "layers"
+    alert = "alert"
+    clock = "clock"
+
+
+class DrawerStatTone(str, Enum):
+    green = "green"
+    violet = "violet"
+    teal = "teal"
+    yellow = "yellow"
+    red = "red"
+    gray = "gray"
 
 
 class DrawerTone(str, Enum):
@@ -23809,6 +23827,28 @@ class DrawerColumn(BaseModel):
 class DrawerLabelValue(BaseModel):
     label: str = Field(..., title="Label")
     value: str = Field(..., title="Value")
+    sub: Optional[str] = Field(None, title="Sub")
+
+
+class DrawerStat(BaseModel):
+    value: str = Field(..., title="Value")
+    label: str = Field(..., title="Label")
+    icon: DrawerStatIcon
+    tone: DrawerStatTone
+    outlined: Optional[bool] = Field(False, title="Outlined")
+    tooltip: Optional[str] = Field(None, title="Tooltip")
+
+
+class DrawerChartPoint(BaseModel):
+    label: str = Field(..., title="Label")
+    value: float = Field(..., title="Value")
+    flagged: Optional[bool] = Field(False, title="Flagged")
+
+
+class DrawerChart(BaseModel):
+    title: str = Field(..., title="Title")
+    points: Optional[List[DrawerChartPoint]] = Field(None, title="Points")
+    caption: Optional[str] = Field(None, title="Caption")
 
 
 class DrawerBanner(BaseModel):
@@ -23878,6 +23918,7 @@ class DrawerResourceRow(BaseModel):
     extra: Optional[Dict[str, str]] = Field(None, title="Extra")
     status: str = Field(..., title="Status")
     status_tone: DrawerTone
+    status_badge: Optional[DrawerChipTone] = None
     status_tooltip: Optional[DrawerTooltip] = None
 
 
@@ -23897,6 +23938,8 @@ class PurchaseDrawer(BaseModel):
     recommends: DrawerLine
     breakdown: Optional[DrawerTable] = None
     resources: Optional[List[DrawerResourceSection]] = Field(None, title="Resources")
+    stats: Optional[List[DrawerStat]] = Field(None, title="Stats")
+    chart: Optional[DrawerChart] = None
 
 
 class PurchaseRecommendation(BaseModel):
