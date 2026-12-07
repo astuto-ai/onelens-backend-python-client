@@ -23633,6 +23633,7 @@ class InstanceFlag(str, Enum):
     hot = "hot"
     new = "new"
     not_steady = "not-steady"
+    usage_dropped = "usage-dropped"
 
 
 class PoolMonth(BaseModel):
@@ -23670,6 +23671,17 @@ class RecommendationExplanation(BaseModel):
     note: Optional[str] = Field(None, title="Note")
 
 
+class RecommendationInstanceWindow(BaseModel):
+    days: int = Field(..., title="Days")
+    hours: Optional[float] = Field(None, title="Hours")
+    od_hours: Optional[float] = Field(None, title="Od Hours")
+    od_cost: Optional[float] = Field(None, title="Od Cost")
+    cpu_avg: Optional[float] = Field(None, title="Cpu Avg")
+    cpu_p95: Optional[float] = Field(None, title="Cpu P95")
+    conn_max: Optional[float] = Field(None, title="Conn Max")
+    mem_used_pct_max: Optional[float] = Field(None, title="Mem Used Pct Max")
+
+
 class RecommendationInstance(BaseModel):
     name: str = Field(..., title="Name")
     account_id: Optional[str] = Field(None, title="Account Id")
@@ -23689,6 +23701,9 @@ class RecommendationInstance(BaseModel):
     memory_gib: Optional[float] = Field(None, title="Memory Gib")
     mem_used_pct_max: Optional[float] = Field(None, title="Mem Used Pct Max")
     flags: Optional[List[InstanceFlag]] = Field(None, title="Flags")
+    windows: Optional[List[RecommendationInstanceWindow]] = Field(
+        None, title="Windows"
+    )
 
 
 class SourceKind(str, Enum):
@@ -23904,6 +23919,14 @@ class DrawerLine(BaseModel):
     note: Optional[str] = Field(None, title="Note")
 
 
+class DrawerRowWindow(BaseModel):
+    days: int = Field(..., title="Days")
+    hours: Optional[float] = Field(None, title="Hours")
+    on_demand: Optional[float] = Field(None, title="On Demand")
+    cpu_p95: Optional[float] = Field(None, title="Cpu P95")
+    peak_conns: Optional[float] = Field(None, title="Peak Conns")
+
+
 class DrawerResourceRow(BaseModel):
     name: str = Field(..., title="Name")
     sub: Optional[str] = Field(None, title="Sub")
@@ -23915,6 +23938,7 @@ class DrawerResourceRow(BaseModel):
     cpu_p95_14d: Optional[float] = Field(None, title="Cpu P95 14D")
     memory_14d: Optional[str] = Field(None, title="Memory 14D")
     peak_conns_14d: Optional[float] = Field(None, title="Peak Conns 14D")
+    windows: Optional[List[DrawerRowWindow]] = Field(None, title="Windows")
     extra: Optional[Dict[str, str]] = Field(None, title="Extra")
     status: str = Field(..., title="Status")
     status_tone: DrawerTone
