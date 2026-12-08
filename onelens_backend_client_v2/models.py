@@ -24121,6 +24121,12 @@ class AzureRecommendationCheck(BaseModel):
     detail: Optional[str] = Field(None, title="Detail")
 
 
+class AzureResourceWindow(BaseModel):
+    days: int = Field(..., title="Days")
+    on_demand_hours: float = Field(..., title="On Demand Hours")
+    on_demand_cost: float = Field(..., title="On Demand Cost")
+
+
 class AzureRecommendationResource(BaseModel):
     name: str = Field(..., title="Name")
     resource_id: Optional[str] = Field(None, title="Resource Id")
@@ -24148,6 +24154,11 @@ class AzureRecommendationResource(BaseModel):
         title="Memory P95",
     )
     flags: Optional[List[AzureResourceFlag]] = Field(None, title="Flags")
+    windows: Optional[List[AzureResourceWindow]] = Field(
+        None,
+        description="On-demand use per window, longest first",
+        title="Windows",
+    )
 
 
 class AzureRecommendationSource(BaseModel):
