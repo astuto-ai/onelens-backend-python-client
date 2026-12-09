@@ -23680,6 +23680,7 @@ class RecommendationInstanceWindow(BaseModel):
     cpu_p95: Optional[float] = Field(None, title="Cpu P95")
     conn_max: Optional[float] = Field(None, title="Conn Max")
     mem_used_pct_max: Optional[float] = Field(None, title="Mem Used Pct Max")
+    free_mem_gib: Optional[float] = Field(None, title="Free Mem Gib")
 
 
 class RecommendationInstance(BaseModel):
@@ -23925,6 +23926,8 @@ class DrawerRowWindow(BaseModel):
     on_demand: Optional[float] = Field(None, title="On Demand")
     cpu_p95: Optional[float] = Field(None, title="Cpu P95")
     peak_conns: Optional[float] = Field(None, title="Peak Conns")
+    memory_used_pct: Optional[float] = Field(None, title="Memory Used Pct")
+    memory_used: Optional[str] = Field(None, title="Memory Used")
 
 
 class DrawerResourceRow(BaseModel):
