@@ -24123,8 +24123,26 @@ class AzureRecommendationCheck(BaseModel):
 
 class AzureResourceWindow(BaseModel):
     days: int = Field(..., title="Days")
+    hours: Optional[float] = Field(
+        None,
+        description="Hours it ran: on-demand, savings plan and reserved",
+        title="Hours",
+    )
     on_demand_hours: float = Field(..., title="On Demand Hours")
     on_demand_cost: float = Field(..., title="On Demand Cost")
+    cpu_p95: Optional[float] = Field(
+        None, description="p95 of hourly CPU %, from Azure Monitor", title="Cpu P95"
+    )
+    memory_p95: Optional[float] = Field(
+        None,
+        description="p95 of hourly memory used %, from Azure Monitor",
+        title="Memory P95",
+    )
+    peak_connections: Optional[float] = Field(
+        None,
+        description="Highest hourly connections, from Azure Monitor",
+        title="Peak Connections",
+    )
 
 
 class AzureRecommendationResource(BaseModel):
