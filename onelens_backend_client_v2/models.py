@@ -24246,6 +24246,13 @@ class AzurePurchaseRecommendation(BaseModel):
     advisor_refreshed_at: Optional[datetime] = Field(None, title="Advisor Refreshed At")
 
 
+class AzureScopeCoverage(BaseModel):
+    covered_usd: float = Field(..., title="Covered Usd")
+    on_demand_usd: float = Field(..., title="On Demand Usd")
+    used_pct: Optional[float] = Field(None, title="Used Pct")
+    saved_usd: Optional[float] = Field(None, title="Saved Usd")
+
+
 class AzureRenewalRecommendation(BaseModel):
     benefit_type: AzureBenefitType
     benefit_id: str = Field(..., title="Benefit Id")
@@ -24272,7 +24279,7 @@ class AzureRenewalRecommendation(BaseModel):
     renewal_options: Optional[List[AzureRenewalOption]] = Field(
         None, title="Renewal Options"
     )
-    scope_coverage: Optional[ScopeCoverage] = None
+    scope_coverage: Optional[AzureScopeCoverage] = None
     sources: Optional[List[AzureRecommendationSource]] = Field(None, title="Sources")
     explanation: RecommendationExplanation
 
