@@ -258,7 +258,17 @@ from onelens_backend_client_v2.rpc.azure_monitor_tickets_service_rpc_handler imp
     AzureMonitorTicketsServiceRpcHandler,
 )
 
+from onelens_backend_client_v2.rpc.aggregated_interactions_service_rpc_handler import (
+    AggregatedInteractionsServiceRpcHandler,
+)
+
+from onelens_backend_client_v2.rpc.policy_scope_service_rpc_handler import (
+    PolicyScopeServiceRpcHandler,
+)
+
 __all__ = [
+    "AggregatedInteractionsServiceRpcHandler",
+    "PolicyScopeServiceRpcHandler",
     "AzureAdvisorTicketsServiceRpcHandler",
     "TenantVerifyServiceRpcHandler",
     "PolicyTemplateServiceRpcHandler",

@@ -24298,3 +24298,68 @@ class SaveAzureRateOptimizationRecommendationsResponse(BaseModel):
     purchases_saved: int = Field(..., title="Purchases Saved")
     renewals_saved: int = Field(..., title="Renewals Saved")
     message: str = Field(..., title="Message")
+
+
+class ApplyPendingTicketActionsRequest(BaseModel):
+    tenant_id: UUID4 = Field(..., title="Tenant Id")
+
+
+class ApplyPendingTicketActionsResponse(BaseModel):
+    applied_change_count: int = Field(..., title="Applied Change Count")
+    dismissed_ticket_count: int = Field(..., title="Dismissed Ticket Count")
+    failed_change_log_row_ids: Optional[List[UUID]] = Field(
+        None, title="Failed Change Log Row Ids"
+    )
+
+
+class GetScopeDismissedTicketsRequest(BaseModel):
+    tenant_id: UUID4 = Field(..., title="Tenant Id")
+    ticket_ol_ids: List[UUID] = Field(..., title="Ticket Ol Ids")
+
+
+class ScopeDismissedTicket(BaseModel):
+    ticket_ol_id: UUID = Field(..., title="Ticket Ol Id")
+    change_log_row_id: UUID = Field(..., title="Change Log Row Id")
+
+
+class GetScopeDismissedTicketsResponse(BaseModel):
+    tickets: Optional[List[ScopeDismissedTicket]] = Field(None, title="Tickets")
+
+
+class PolicySource(str, Enum):
+    TEMPLATE_POLICY = "TEMPLATE_POLICY"
+    CUSTOM_POLICY = "CUSTOM_POLICY"
+    INSIGHT = "INSIGHT"
+
+
+class PolicyReference(BaseModel):
+    policy_source: PolicySource
+    policy_key: constr(min_length=1) = Field(..., title="Policy Key")
+
+
+class PolicyScopeCheckTicket(BaseModel):
+    ticket_ol_id: UUID = Field(..., title="Ticket Ol Id")
+    policy: PolicyReference
+    cloud_provider: str = Field(..., title="Cloud Provider")
+    ticket_subtype: Optional[str] = Field(None, title="Ticket Subtype")
+    account_id: Optional[str] = Field(None, title="Account Id")
+    region: Optional[str] = Field(None, title="Region")
+    resource_name: Optional[str] = Field(None, title="Resource Name")
+    resource_ol_id: Optional[UUID] = Field(None, title="Resource Ol Id")
+    additional_ticket_metadata: Optional[Dict[str, Any]] = Field(
+        None, title="Additional Ticket Metadata"
+    )
+
+
+class CheckPolicyScopeRequest(BaseModel):
+    tenant_id: UUID4 = Field(..., title="Tenant Id")
+    tickets: List[PolicyScopeCheckTicket] = Field(..., title="Tickets")
+
+
+class CheckPolicyScopeResponse(BaseModel):
+    policy_off_ticket_ol_ids: Optional[List[UUID]] = Field(
+        None, title="Policy Off Ticket Ol Ids"
+    )
+    out_of_scope_ticket_ol_ids: Optional[List[UUID]] = Field(
+        None, title="Out Of Scope Ticket Ol Ids"
+    )
