@@ -13,8 +13,6 @@ from datamodel_code_generator.imports import Import
 from datamodel_code_generator.model.pydantic_v2 import types as pydantic_v2_types
 from jinja2 import Environment, FileSystemLoader
 
-import utils.transport
-import utils.session
 pydantic_v2_types.IMPORT_AWARE_DATETIME = Import.from_full_path("datetime.datetime")
 
 
