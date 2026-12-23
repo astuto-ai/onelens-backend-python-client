@@ -23404,6 +23404,9 @@ class CustomPolicyTicketMixin(CustomPolicyTicketCreateInput):
     assigned_to: Optional[UUID] = None
     achieved_savings: Optional[float] = None
     achieved_savings_on: Optional[datetime] = None
+    reason_for_closure: Optional[str] = None
+    # when the ticket last entered DONE_AND_WAITING
+    pending_since: Optional[datetime] = None
     data_synced: Optional[bool] = False
     created_at: Optional[datetime] = None
     created_by: Optional[UUID] = None
@@ -23510,11 +23513,15 @@ class BulkUpdateCustomPolicyTicketsRequest(BulkUpdateCustomPolicyTicketsAPIReque
     tenant_id: UUID
     updated_by: Optional[UUID] = None
     note: Optional[str] = None
+    reason_for_closure: Optional[str] = None
+    # when set, only tickets stored with this status are updated
+    expected_status: Optional[CustomPolicyTicketStatus] = None
 
 
 class BulkUpdateCustomPolicyTicketsResponse(BaseModel):
     successful_ticket_ids: List[UUID]
     failed_ticket_ids: List[UUID]
+    skipped_ticket_ids: List[UUID] = Field(default_factory=list)
     message: str
     status_code: int
 
