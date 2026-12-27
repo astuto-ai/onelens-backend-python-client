@@ -1,8 +1,10 @@
 name: PR Jira Check
 
+# This repo is public, so it calls the public copy of the Jira check. Drafts are
+# skipped, and marking a PR ready (ready_for_review) runs it.
 on:
   pull_request:
-    types: [opened, edited, synchronize, reopened]
+    types: [opened, edited, synchronize, reopened, ready_for_review]
 
 permissions:
   contents: read
@@ -10,5 +12,9 @@ permissions:
 
 jobs:
   jira-check:
-    uses: astuto-ai/.github/.github/workflows/pr-jira-check.yml@master
-    secrets: inherit
+    if: ${{ !github.event.pull_request.draft }}
+    uses: astuto-ai/onelens-installation-scripts/.github/workflows/pr-jira-check-reusable.yml@master
+    secrets:                       # only the three the check reads, never every secret
+      JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+      JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+      JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
